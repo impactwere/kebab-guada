@@ -1,0 +1,4 @@
+capturas/
+__pycache__/
+*.log
+.claude/
