@@ -1125,3 +1125,10 @@ dialog.ubi.entra .ubi-c > :not(.cerrar) { animation: f-sube .45s cubic-bezier(.2
 .marca .firma { font-family:var(--f-titulo); font-size:clamp(20px,2.1vw,29px); font-weight:800; letter-spacing:-1px; }
 .firma-sec .grande { font-family:var(--f-titulo); font-weight:800; font-size:clamp(64px,14vw,200px); }
 .plato { cursor:pointer; }
+
+/* carta cambiada desde el panel de demostración */
+.aviso a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.aviso-demo { position: fixed; left: 12px; bottom: 12px; z-index: 60; max-width: min(520px, calc(100vw - 96px)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-radius: 14px; background: #0c1424; color: #e6ebf5; font-size: 14px; line-height: 1.35; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .6); }
+.aviso-demo a { color: #f5b301; font-weight: 700; }
+.aviso-demo button { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 5px 12px; background: #f5b301; color: #0c1424; cursor: pointer; }
+@media (max-width: 720px) { .aviso-demo { bottom: calc(84px + env(safe-area-inset-bottom)); } }
