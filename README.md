@@ -4,6 +4,10 @@ Prototipo informativo de ImpactWere para enseñar al local. No es su web oficial
 
 Para cambiar la carta, edita **ficha.json** y ejecuta `python construir.py` (Python 3.12+ y Pillow). Se actualizan `index.html` y `ficha.js`; no edites sus datos generados a mano. Para verla: `python pruebas/servidor.py . 8795` y abre `http://127.0.0.1:8795`.
 
+Diseño propio para no parecerse a Kebab San Roque, del que sale el código: azul de azulejo (`#2348a8`) sobre noche (`#0c1424`), azafrán (`#f5b301`) de acento y verde azulado (`#0f766e`) para el durum. Letras: Big Shoulders Display (títulos), Figtree (texto) y Caveat Brush (firma). Los colores de cada sección de la carta están en `TONO_SEC` de `construir.py`.
+
+La portada pasa sus cuatro capítulos sola, por tiempo, y deja bajar en cualquier momento. Cada capítulo lleva un vídeo de fondo en `img/cine/video/` (y su recorte `-movil.mp4`). El del asador es el de San Roque, porque la foto es la misma. Pan, relleno y kebab son clips de Dreamina (Seedance 1.0 Fast) hechos a partir de su foto; los originales están en `../Vídeos/clips-ia/` y se convierten en bucle sin corte con `python preparar_videos.py`. Llevan la marca «AI» de Dreamina en una esquina.
+
 ## Por confirmar con el dueño
 
 - Dirección y teléfono.

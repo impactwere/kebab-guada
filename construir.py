@@ -51,7 +51,7 @@ def hueco_asistente() -> str:
 
 TONOS = {"oferta": "#e8590c", "picante": "#d92b1f", "sincarne": "#3d8b3d", "estrella": "#e09b00", "nuevo": "#1d8696", "precio": "#2b8a4c",
          "hambre": "#e8590c", "compartir": "#d07a0a"}
-TONO_SEC = {"kebab": "#c4581b", "durum": "#4f5d2f", "menus": "#c4581b", "raciones": "#c7780f"}
+TONO_SEC = {"kebab": "#2348a8", "durum": "#0f766e", "menus": "#2348a8", "raciones": "#c7780f"}
 
 
 def tono(p: dict, sec: str) -> str:
@@ -59,7 +59,7 @@ def tono(p: dict, sec: str) -> str:
     for et in p.get("etiquetas", []):
         if et in TONOS:
             return TONOS[et]
-    return TONO_SEC.get(sec, "#c4581b")
+    return TONO_SEC.get(sec, "#2348a8")
 
 
 def plato(p: dict) -> str:

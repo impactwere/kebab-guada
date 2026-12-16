@@ -62,7 +62,7 @@
       if (i >= n || i < 0) { act = 0; c = meta = 0; t0r = ahora; } else act = i;
       avance = 0;
     };
-    const objetivo = () => { const distancia = Math.max(1, sec.offsetHeight - innerHeight); const progreso = clamp(-sec.getBoundingClientRect().top / distancia); act = Math.min(n - 1, Math.floor(progreso * n)); avance = clamp(progreso * n - act); return clamp(progreso * (n - 1), 0, n - 1); };
+    const objetivo = () => act;
 
     const pinta = (ahora) => {
       const e = clamp((ahora - t0r) / ENTRADA);
@@ -139,6 +139,10 @@
       if (raiz.classList.contains('cine-pausa')) { ultimo = ahora; return; }
       // el reloj de los capítulos solo corre con la portada a la vista
       const dt = Math.min(100, ahora - ultimo); ultimo = ahora;
+      if (visible && !document.hidden && ahora - t0r > ENTRADA * 0.6) {
+        avance += dt / DURA;
+        if (avance >= 1) ir(act + 1, ahora);
+      }
 
       meta = objetivo();
       c += (meta - c) * 0.16;
@@ -151,7 +155,7 @@
     const pedir = () => { if (!pedido) pedido = requestAnimationFrame(bucle); };
 
     addEventListener('scroll', () => { pedir(); sec.classList.toggle('pasado', scrollY > 40); }, { passive: true });
-    etapas.forEach((l, i) => l.addEventListener('click', () => { scrollTo({ top: sec.getBoundingClientRect().top + scrollY + (sec.offsetHeight - innerHeight) * i / (n - 1), behavior:'smooth' }); pedir(); }));
+    etapas.forEach((l, i) => l.addEventListener('click', () => { ir(i); pedir(); }));
     new MutationObserver(() => { if (!raiz.classList.contains('cine-pausa')) pedir(); }).observe(raiz, { attributes: true, attributeFilter: ['class'] });
     addEventListener('resize', pedir, { passive: true });
     if (fino.matches) {
@@ -290,14 +294,14 @@
 
   /* ------------------------------------------------------------------ escaparate ---------------------------- */
   // un color por plato (panel de fondo); los que no estén aquí toman uno de RESERVA por orden
-  const TEMAS = { 'kebab-solo':'#4f5d2f', 'durum-solo':'#c4581b' };
-  const RESERVA = ['#4f5d2f', '#934016', '#68713f', '#a85b25'];
+  const TEMAS = { 'kebab-solo':'#0f766e', 'durum-solo':'#2348a8' };
+  const RESERVA = ['#0f766e', '#182f72', '#13897f', '#b07a00'];
 
   function escaparate(box) {
     const lista = box.closest('section')?.querySelector('.lista-kebabs') || $('.lista-kebabs');
     if (!lista) return;
     if (window.CSS && CSS.registerProperty) {
-      try { CSS.registerProperty({ name: '--tema', syntax: '<color>', inherits: true, initialValue: '#4f5d2f' }); } catch (e) { /* ya registrada */ }
+      try { CSS.registerProperty({ name: '--tema', syntax: '<color>', inherits: true, initialValue: '#0f766e' }); } catch (e) { /* ya registrada */ }
       box.style.transition = '--tema .7s cubic-bezier(.4, 0, .2, 1)';
     }
     const flota = $('.esc-flota', box), img = $('.esc-img', box), palabra = $('.esc-palabra span', box);
