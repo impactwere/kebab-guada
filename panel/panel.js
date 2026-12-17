@@ -13,7 +13,6 @@
   const euros = (x) => `${Number(x).toFixed(2).replace('.', ',')} €`;
   const C = window.KG_CONEXION || {};
   const BASE = window.FICHA || {};
-  const SECC = {};
   const DEMO = !!window.KG_DEMO;
   const INACTIVIDAD = 30 * 60 * 1000;
 
@@ -170,7 +169,7 @@
   const FLECHA = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function pintaPlatos() {
     const caja = $('#secciones');
-    caja.innerHTML = datos.secciones.map((s, si) => `<section class="seccion"><div class="seccion-cab"><h2>${esc(SECC[s.id] || s.titulo)}</h2><button type="button" class="btn btn-peq" data-nuevo="${si}">+ Añadir plato</button></div>
+    caja.innerHTML = datos.secciones.map((s, si) => `<section class="seccion"><div class="seccion-cab"><h2>${esc(s.titulo)}</h2><button type="button" class="btn btn-peq" data-nuevo="${si}">+ Añadir plato</button></div>
       <ul class="platos">${s.platos.map((p, pi) => `<li class="plato${p.oculto ? ' oculto' : ''}">
         <button type="button" class="plato-abre" data-edita="${si}.${pi}">
           ${p.foto ? `<img src="${esc(fotoSrc(p.foto))}" alt="" width="56" height="56" loading="lazy">` : '<span class="sinfoto" aria-hidden="true">📷</span>'}
@@ -232,9 +231,9 @@
 
   function editaPlato(si, pi) {
     const nuevo = pi < 0;
-    const p = nuevo ? { id: '', nombre: '', precio: 0, etiquetas: [], conExtras: si !== 2, claves: [] } : JSON.parse(JSON.stringify(datos.secciones[si].platos[pi]));
+    const p = nuevo ? { id: '', nombre: '', precio: 0, etiquetas: [], conExtras: false, claves: [] } : JSON.parse(JSON.stringify(datos.secciones[si].platos[pi]));
     ed = { si, pi, p, fotoNueva: null };
-    $('#dp-titulo').textContent = nuevo ? `Nuevo plato · ${SECC[datos.secciones[si].id] || ''}` : 'Editar plato';
+    $('#dp-titulo').textContent = nuevo ? `Nuevo plato · ${datos.secciones[si].titulo}` : 'Editar plato';
     $('#p-nombre').value = p.nombre;
     $('#p-precio').value = nuevo ? '' : String(p.precio).replace('.', ',');
     $('#p-antes').value = p.precioAntes ? String(p.precioAntes).replace('.', ',') : '';
@@ -253,9 +252,17 @@
     pintaFoto(p.foto);
     msg('m-plato', ''); msg('m-foto', '');
     $('#b-borrar').hidden = nuevo; delete $('#b-borrar').dataset.seguro; $('#b-borrar').textContent = 'Borrar plato';
+    $('.subir', dlg).textContent = p.foto ? 'Cambiar foto' : 'Elegir foto';
     dlg.showModal();
-    setTimeout(() => $('#p-nombre').focus(), 30);
+    $('.d-cuerpo', dlg).scrollTop = 0;
+    $('#p-nombre').focus({ preventScroll: true });
   }
+  dlg.addEventListener('close', () => {
+    if (dlg.open) return;
+    ed = null;
+    delete $('#m-foto').dataset.subiendo;
+    $('#p-foto-img').removeAttribute('src');
+  });
   function pintaFoto(f) {
     const img = $('#p-foto-img'); const src = fotoSrc(f);
     img.hidden = !src; $('#p-foto-no').hidden = !!src; if (src) img.src = src; else img.removeAttribute('src');
@@ -312,7 +319,12 @@
   // foto: recorte cuadrado de 720 px en WebP (o JPEG si el navegador no sabe), y se sube ya a la carpeta «fotos»
   $('#p-foto').addEventListener('change', async (e) => {
     const f = e.target.files[0]; e.target.value = '';
-    if (!f) return;
+    if (!f || !ed || !dlg.open) return;
+    const ficha = ed;
+    const turno = Symbol();
+    ficha.turno = turno;
+    const vigente = () => dlg.open && ed === ficha && ficha.turno === turno;
+    delete $('#m-foto').dataset.subiendo;
     if (!/^image\//.test(f.type)) { msg('m-foto', 'Eso no es una imagen.'); return; }
     if (f.size > 25e6) { msg('m-foto', 'La imagen es demasiado grande (máximo 25 MB).'); return; }
     const m = $('#m-foto'); m.dataset.subiendo = '1'; msg('m-foto', 'Preparando la foto…', true);
@@ -322,20 +334,27 @@
       const cv = document.createElement('canvas'); cv.width = L; cv.height = L;
       const cx = cv.getContext('2d'); cx.imageSmoothingQuality = 'high';
       cx.drawImage(bmp, (bmp.width - lado) / 2, (bmp.height - lado) / 2, lado, lado, 0, 0, L, L);
+      bmp.close();
       let blob = await new Promise((r) => cv.toBlob(r, 'image/webp', 0.84));
       if (!blob || blob.type !== 'image/webp') blob = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.86));
       const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
+      if (!vigente()) return;
       const nombre = `${slug(ed.p.id || $('#p-nombre').value)}-${Date.now().toString(36)}.${ext}`;
-      msg('m-foto', 'Subiendo…', true);
+      if (!DEMO) msg('m-foto', 'Subiendo…', true);
       const { error } = await sb.storage.from('fotos').upload(nombre, blob, { contentType: blob.type, cacheControl: '31536000', upsert: false });
       if (error) throw error;
       const url = sb.storage.from('fotos').getPublicUrl(nombre).data.publicUrl;
-      ed.fotoNueva = { url, w: L, h: L };
-      $('#p-foto-img').hidden = false; $('#p-foto-no').hidden = true; $('#p-foto-img').src = URL.createObjectURL(blob);
+      if (!vigente()) return;
+      const ancho = DEMO ? 420 : L;
+      ed.fotoNueva = { url, w: ancho, h: ancho };
+      $('#p-foto-img').hidden = false; $('#p-foto-no').hidden = true; $('#p-foto-img').src = url;
+      $('.subir', dlg).textContent = 'Cambiar foto';
       msg('m-foto', 'Foto lista. Pulsa «Hecho» y luego «Guardar y publicar».', true);
     } catch (err) {
+      if (!vigente()) return;
+      if (DEMO) { msg('m-foto', 'No se pudo preparar la foto. Elige otra imagen más pequeña.'); return; }
       msg('m-foto', /security|policy|403|row-level/i.test(String(err?.message)) ? 'No tienes permiso para subir fotos. Vuelve a entrar.' : 'No se pudo subir la foto. Prueba con otra o más tarde.');
-    } finally { delete m.dataset.subiendo; }
+    } finally { if (vigente()) delete m.dataset.subiendo; }
   });
 
   // ------------------------------------------------------------ guardar
@@ -344,7 +363,7 @@
     sucio = s;
     $('#b-guardar').disabled = !s; $('#b-descartar').hidden = !s;
     $('#guardar').classList.toggle('pendiente', s);
-    estado(s ? 'Sin publicar' : 'Todo publicado');
+    estado(DEMO ? (s ? 'Cambios sin guardar' : 'Carta guardada en este navegador') : (s ? 'Sin publicar' : 'Todo publicado'));
   }
   window.addEventListener('beforeunload', (e) => { if (sucio) { e.preventDefault(); e.returnValue = ''; } });
   $('#b-descartar').addEventListener('click', async () => { if (confirm('¿Descartar los cambios sin guardar?')) { await cargar(); anuncia('Cambios descartados'); } });
@@ -358,11 +377,12 @@
       const { data, error } = await sb.from('carta').upsert(fila).select('actualizado').single();
       if (error) throw error;
       leido = data.actualizado; marca(false);
-      estado(`Guardado a las ${new Date(leido).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}. La web ya lo enseña.`);
+      const hora = new Date(leido).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      estado(DEMO ? `Guardado a las ${hora} en este navegador` : `Guardado a las ${hora}. La web ya lo enseña.`);
       anuncia('Guardado');
     } catch (err) {
       const auth = /JWT|jwt|401|403|row-level|policy/i.test(String(err?.message || err?.code));
-      estado(auth ? 'La sesión ha caducado: sal y vuelve a entrar (no cierres esta pestaña si no quieres perder los cambios).' : 'No se pudo guardar. Revisa la conexión y prueba otra vez.', true);
+      estado(DEMO ? 'No se ha guardado la carta. Prueba con menos fotos o libera espacio en este navegador.' : auth ? 'La sesión ha caducado: sal y vuelve a entrar (no cierres esta pestaña si no quieres perder los cambios).' : 'No se pudo guardar. Revisa la conexión y prueba otra vez.', true);
       b.disabled = false;
     } finally { b.textContent = 'Guardar y publicar'; }
   });

@@ -119,9 +119,11 @@
     if (!on) { if (a) a.remove(); return; }
     if (a) return;
     a = document.createElement('div'); a.id = 'aviso-demo'; a.className = 'aviso-demo'; a.setAttribute('role', 'status');
-    a.innerHTML = '<span>Estás viendo la carta cambiada desde el <a href="panel/">panel de demostración</a> (solo en este navegador).</span> <button type="button">Ver la original</button>';
+    a.innerHTML = '<span>Carta de prueba en este navegador</span> <button type="button">Ver la original</button>';
     a.querySelector('button').addEventListener('click', () => { localStorage.removeItem(DEMO); location.reload(); });
-    document.body.append(a);
+    const aviso = document.querySelector('body > .aviso');
+    if (aviso) aviso.after(a);
+    else document.body.prepend(a);
   }
   if (!C.url || !C.clave) {
     const d = limpia(deDemo());

@@ -62,11 +62,18 @@
         upload: async (nombre, blob) => {
           // en la demo la foto va dentro de la carta: más pequeña para que quepa en el navegador
           const bmp = await createImageBitmap(blob); const L = 420;
-          const cv = document.createElement('canvas'); cv.width = L; cv.height = L; cv.getContext('2d').drawImage(bmp, 0, 0, L, L);
+          const cv = document.createElement('canvas'); cv.width = L; cv.height = L; cv.getContext('2d').drawImage(bmp, 0, 0, L, L); bmp.close();
           const chico = await new Promise((ok) => cv.toBlob(ok, 'image/webp', 0.78)) || blob;
-          fotos.set(nombre, await aData(chico)); return r({ path: nombre });
+          const url = await aData(chico);
+          if (url.length >= 400000) return r(null, { message: 'Foto demasiado grande' });
+          fotos.set(nombre, url);
+          return r({ path: nombre });
         },
-        getPublicUrl: (nombre) => ({ data: { publicUrl: fotos.get(nombre) || '' } }),
+        getPublicUrl: (nombre) => {
+          const publicUrl = fotos.get(nombre) || '';
+          fotos.delete(nombre);
+          return { data: { publicUrl } };
+        },
       }) },
     };
   } };
@@ -74,7 +81,7 @@
   // franja de aviso y botón para volver a la carta original
   addEventListener('DOMContentLoaded', () => {
     const d = document.createElement('div'); d.className = 'demo-franja'; d.setAttribute('role', 'note');
-    d.innerHTML = '<p><b>Demostración de ImpactWere.</b> Los cambios se guardan solo en este navegador y los ves al momento en <a href="../" target="_blank" rel="noopener">la web</a>. <button type="button" id="demo-reset">Volver a la carta original</button></p>';
+    d.innerHTML = '<p><b>Demostración de ImpactWere.</b> Solo tú ves los cambios en este navegador. <button type="button" id="demo-reset">Restaurar carta original</button></p>';
     document.body.prepend(d);
     d.querySelector('#demo-reset').addEventListener('click', () => {
       if (!confirm('¿Borrar los cambios de prueba y volver a la carta original?')) return;

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: blob: https://*.supabase.co; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'self'">
-<meta name="theme-color" content="#140d0b">
+<meta name="theme-color" content="#0c1424">
 <title>Gestión · Kebab Guada</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Figtree:wght@400;600;700&display=swap">
@@ -118,6 +118,7 @@
   </header>
 
   <main class="hoja">
+    <h1 class="sr">Editar la carta de Kebab Guada</h1>
     <section id="t-platos" class="tab">
       <div id="semilla" class="aviso-caja" hidden>
         <p>El panel aún no tiene carta. Empieza con la que hay ahora mismo en la web.</p>
@@ -127,17 +128,17 @@
     </section>
     <section id="t-extras" class="tab" hidden>
       <h2>Extras</h2>
-      <p class="sub">Lo que se puede añadir a cualquier taco, durum o menú.</p>
+      <p class="sub">Ajusta los suplementos de los platos que admiten extras.</p>
       <div id="extras" class="lista-simple"></div>
     </section>
     <section id="t-horario" class="tab" hidden>
       <h2>Horario</h2>
-      <p class="sub">Si cierra después de medianoche, pon la hora tal cual: por ejemplo, 00:30.</p>
+      <p class="sub">Son horas de ejemplo. Hasta que el local las confirme, en la web se leerá «Horario por confirmar».</p>
       <div id="horario" class="lista-simple"></div>
     </section>
     <section id="t-historial" class="tab" hidden>
       <h2>Historial</h2>
-      <p class="sub">Cada vez que guardas queda la versión anterior. Puedes recuperar una y, si te convence, guardarla.</p>
+      <p class="sub">Recupera una versión para revisarla. La carta solo cambia cuando vuelves a guardar.</p>
       <ul id="historial" class="historial"></ul>
     </section>
   </main>
@@ -157,9 +158,9 @@
       <div class="foto-edit">
         <div class="foto-prev"><img id="p-foto-img" alt="" width="160" height="160"><span id="p-foto-no">Sin foto</span></div>
         <div>
-          <label class="btn btn-2 btn-peq subir" for="p-foto">Cambiar foto</label>
+          <label class="btn btn-2 btn-peq subir" for="p-foto">Elegir foto</label>
           <input id="p-foto" type="file" accept="image/*" class="sr">
-          <p class="nota">Se recorta en cuadrado y se aligera sola. Mejor con el plato en el centro.</p>
+          <p class="nota">Centra el plato en la foto. La recortaremos en cuadrado.</p>
           <p class="aviso" role="status" id="m-foto"></p>
         </div>
       </div>
@@ -167,11 +168,11 @@
       <input id="p-nombre" required maxlength="80">
       <div class="dos">
         <div><label for="p-precio">Precio (€)</label><input id="p-precio" inputmode="decimal" required maxlength="8" placeholder="8,90"></div>
-        <div><label for="p-antes">Precio antes <small>(solo si está en oferta; sale tachado)</small></label><input id="p-antes" inputmode="decimal" maxlength="8"></div>
+        <div><label for="p-antes">Precio anterior <small>(opcional, para ofertas)</small></label><input id="p-antes" inputmode="decimal" maxlength="8"></div>
       </div>
       <div id="p-variantes" class="dos"></div>
+      <label class="interruptor visibilidad"><input type="checkbox" id="p-visible"> <span>Mostrar en la carta<small>Si se ha agotado, desmarca esta casilla.</small></span></label>
       <fieldset class="etiquetas"><legend>Etiqueta <small>(solo una)</small></legend><div id="p-etiquetas" class="radios"></div></fieldset>
-      <label class="interruptor"><input type="checkbox" id="p-visible"> <span>Se ve en la web</span></label>
       <label for="p-lleva">Frase corta <small>(sale debajo del nombre; por ejemplo: «con patatas y bebida»)</small></label>
       <input id="p-lleva" maxlength="120">
       <label for="p-desc">Descripción</label>
