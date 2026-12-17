@@ -1,4 +1,4 @@
-// Visitantes simulados de la web de Kebab San Roque: cada persona entra con un objetivo y un aparato, hace lo que haría
+// Visitantes simulados de la web de Kebab Guada: cada persona entra con un objetivo y un aparato, hace lo que haría
 // alguien de verdad y se comprueba con datos que lo consigue. Nada sale a internet (barrido.mjs corta lo de fuera).
 //   python pruebas/servidor.py . 8795   y   CHROME=<chrome.exe> node pruebas/recorridos.mjs http://127.0.0.1:8795 [--solo lucia,teclado] [--json salida.json] [--fotos carpeta]
 import fs from 'node:fs';
@@ -31,7 +31,7 @@ const chat = async (p, frase) => {
 };
 
 const PERSONAS = {
-  lucia: ['Lucía entra desde el móvil a ver la carta y mira qué lleva el Menú Box y cuánto cuesta', async (b) => {
+  lucia: ['Lucía entra desde el móvil a ver la carta y mira qué lleva el Menú Guada y cuánto cuesta', async (b) => {
     const p = await pestana(b, { ancho: 390, alto: 844 });
     await abre(p);
     ok(await enPantalla(p, '.portada h1'), 'el titular se ve entero en la primera pantalla');
@@ -40,12 +40,12 @@ const PERSONAS = {
     await foto(p, '1-portada');
     await toca(p, '.portada .acciones .btn'); await espera(900);
     ok(await p.evaluate(() => { const r = document.querySelector('#carta').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'el botón la lleva a la carta');
-    await toca(p, '#p-menu-box'); await espera(900);
-    ok(await p.$eval('#ficha', (d) => d.open), 'al tocar el Menú Box se abre su ficha');
+    await toca(p, '#p-menu-guada'); await espera(900);
+    ok(await p.$eval('#ficha', (d) => d.open), 'al tocar el Menú Guada se abre su ficha');
     const fic = await p.$eval('#ficha', (d) => d.innerText);
-    ok(/6,50/.test(fic) && /Pollo/.test(fic) && /Ternera/.test(fic) && /Doble carne/.test(fic), 'la ficha dice el precio, las carnes y los extras con su precio', fic.slice(0, 160));
-    ok(await p.$$eval('#ficha .f-datos li', (l) => l.length >= 2) && /Patatas con pollo|caja/i.test(await p.$eval('#ficha', (d) => d.innerText)), 'la ficha enseña sus datos rápidos (ingredientes, alérgenos…)');
-    ok(await p.$eval('#ficha .f-gancho', (e) => e.textContent.trim().length > 5), 'cada plato tiene su frase propia bajo el nombre');
+    ok(/24,99\s*€/.test(fic) && /3 kebabs/i.test(fic) && /2 durums/i.test(fic) && /refresco de 2 L/i.test(fic), 'el precio y las cantidades del Menú Guada coinciden con la carta', fic.slice(0, 160));
+    ok(await p.$$eval('#ficha .f-lleva li', (l) => l.length === 5 && l.some((x) => /patatas/i.test(x.textContent)) && l.some((x) => /salsas/i.test(x.textContent))), 'la ficha desglosa los cinco componentes, incluidas las patatas y las salsas');
+    ok(await p.$eval('#ficha .f-gancho', (e) => e.textContent.trim().length > 5), 'el Menú Guada tiene su frase propia bajo el nombre');
     ok(await p.$eval('#ficha', (d) => !d.querySelector('.f-pedir, .f-cant, .f-wa, [data-cant], [data-extra], [data-carne]') && !/Pedir|Total/.test(d.innerText)), 'no hay nada para pedir (ni cantidad, ni total, ni botón de pedir)');
     await foto(p, '2-ficha');
     await toca(p, '#ficha .cerrar'); await espera(600);
@@ -59,10 +59,10 @@ const PERSONAS = {
     await toca(p, '.barra-movil [data-ubi]'); await espera(800);
     ok(await p.$eval('#ubi', (d) => d.open), 'abre la ventana de Cómo llegar sin salir de la web');
     const estado = await p.$eval('#ubiEstado', (e) => e.textContent.trim());
-    ok(/^(Abierto hasta las \d|Cerrado · abre)/.test(estado), 'dice si está abierto ahora y hasta cuándo', estado);
-    ok(/Hoy \(/.test(await p.$eval('#ubiHoy', (e) => e.textContent)), 'dice el horario de hoy');
+    ok(/^Horario por confirmar$/i.test(estado), 'no anuncia apertura ni cierre sin confirmación', estado);
+    ok(/horario por confirmar.*llama antes de ir/i.test(await p.$eval('#ubiHoy', (e) => e.textContent)), 'aconseja llamar antes de ir');
     await toca(p, '.ubi-semana summary'); await espera(400);
-    ok(await p.$$eval('#ubiSemana li', (x) => x.length) === 7, 'el desplegable enseña los siete días');
+    ok(await p.$$eval('#ubiSemana li', (x) => x.length === 7 && x.every((dia) => /por confirmar/i.test(dia.textContent) && !/\d:\d/.test(dia.textContent))), 'los siete días siguen pendientes, sin horarios de ejemplo');
     ok(await p.$eval('#ubi', (d) => [...d.querySelectorAll('a')].some((x) => /google\.com\/maps/.test(x.href)) && [...d.querySelectorAll('a')].some((x) => /^tel:/.test(x.href))), 'tiene Google Maps y Llamar');
     await foto(p, '1-como-llegar');
     await p.keyboard.press('Escape'); await espera(500);
@@ -74,19 +74,19 @@ const PERSONAS = {
     await abre(p);
     const r = await chat(p, 'somos 4 y tenemos 30 euros');
     ok(/30,00\s€ para 4/.test(r) && /7,50\s€ por persona/.test(r), 'tiene en cuenta los 30 € entre cuatro (7,50 € por persona)', r.slice(0, 200));
-    const r3 = await chat(p, 'quiero pedir un taco de kebab para llevar');
-    ok(/solo informativa/i.test(r3) && !/WhatsApp/.test(r3), 'si quiere pedir, el asistente explica que la web es informativa y da el teléfono', r3.slice(0, 200));
+    const r3 = await chat(p, 'quiero pedir un kebab para llevar');
+    ok(/solo informativa/i.test(r3) && !/WhatsApp/.test(r3), 'si quiere pedir, el asistente explica que la web es informativa y no admite pedidos', r3.slice(0, 200));
     const r2 = await chat(p, 'diferencia entre menu durum y menu kebab');
     ok(/Menú Durum/.test(r2) && /Menú Kebab/.test(r2), 'compara el Durum y el Kebab', r2.slice(0, 160));
     await foto(p, '1-chat');
     sinErrores(p, 'en todo el recorrido'); await p.close();
   }],
-  celiaca: ['Marta es celíaca: mira los alérgenos del taco y pregunta si hay algo sin gluten', async (b) => {
+  celiaca: ['Marta es celíaca: mira los alérgenos del kebab de falafel y pregunta si hay algo sin gluten', async (b) => {
     const p = await pestana(b, { ancho: 390, alto: 844 });
-    await abre(p, '#plato-taco-kebab'); await espera(600);
-    ok(await p.$eval('#ficha', (d) => d.open), 'el enlace #plato-taco-kebab abre la ficha del taco');
+    await abre(p, '#plato-kebab-falafel'); await espera(600);
+    ok(await p.$eval('#ficha', (d) => d.open), 'el enlace #plato-kebab-falafel abre la ficha del kebab de falafel');
     const fic = await p.$eval('#ficha', (d) => d.innerText);
-    ok(/Gluten/.test(fic) && /pregunta siempre en el local/i.test(fic), 'enseña el gluten y avisa de preguntar en el local', fic.slice(0, 120));
+    ok(/kebab de falafel/i.test(fic) && /aún no tenemos los alérgenos.*pregunta en el local/i.test(fic) && !/sin gluten/i.test(fic), 'no supone alérgenos y remite al local', fic.slice(0, 120));
     await p.keyboard.press('Escape'); await espera(500);
     const r = await chat(p, 'tenéis algo sin gluten?');
     ok(!/\bes sin gluten\b|apto para celíacos/i.test(r) && /local|pregunta/i.test(r), 'el asistente no asegura nada sin gluten y manda preguntar', r.slice(0, 200));
@@ -102,7 +102,7 @@ const PERSONAS = {
     ok(await p.$eval('#ficha', (d) => d.open), 'Intro sobre una tarjeta abre la ficha');
     ok(await p.evaluate(() => !!document.activeElement.closest('#ficha')), 'el foco entra en la ficha');
     await p.keyboard.press('ArrowRight'); await espera(700);
-    ok(/Menú Durum/.test(await p.$eval('#ficha h2, #ficha h3', (e) => e.textContent).catch(() => '')), 'la flecha → pasa al plato siguiente');
+    ok(/Menú Hamburguesa/i.test(await p.$eval('#ficha h2, #ficha h3', (e) => e.textContent).catch(() => '')), 'la flecha → pasa al plato siguiente');
     await p.keyboard.press('Escape'); await espera(600);
     ok(!(await p.$eval('#ficha', (d) => d.open)), 'Escape cierra');
     ok(await p.evaluate(() => !!document.activeElement.closest('.plato')), 'el foco vuelve a la carta', await p.evaluate(() => document.activeElement.className));
@@ -114,7 +114,7 @@ const PERSONAS = {
     await p.evaluate(() => scrollTo(0, document.querySelector('#b-raciones').offsetTop)); await espera(500);
     ok(await p.evaluate(() => [...document.querySelectorAll('.plato')].every((e) => +getComputedStyle(e).opacity > 0.9)), 'todas las tarjetas se ven sin esperar animaciones');
     ok(await p.evaluate(() => getComputedStyle(document.querySelector('.cinta-pista')).animationName === 'none' || getComputedStyle(document.querySelector('.cinta-pista')).animationPlayState === 'paused'), 'la cinta de platos no se mueve');
-    await toca(p, '#p-falafel'); await espera(500);
+    await toca(p, '#p-kebab-falafel'); await espera(500);
     ok(await p.$eval('#ficha', (d) => d.open), 'la ficha se abre igual');
     sinErrores(p, 'en todo el recorrido'); await p.close();
   }],
@@ -122,7 +122,7 @@ const PERSONAS = {
     const p = await pestana(b, { ancho: 844, alto: 390, tactil: true });
     await abre(p);
     ok(await p.evaluate(() => { const r = document.querySelector('.portada h1').getBoundingClientRect(); return r.top < innerHeight && r.top > 0; }), 'el titular asoma en la primera pantalla');
-    await toca(p, '#p-menu-box'); await espera(900);
+    await toca(p, '#p-menu-guada'); await espera(900);
     ok(await enPantalla(p, '#ficha .f-precio'), 'en la ficha, el precio se ve sin bajar');
     await foto(p, '1-ficha');
     await sinDesborde(p); sinErrores(p, 'en todo el recorrido'); await p.close();
@@ -131,8 +131,8 @@ const PERSONAS = {
     const p = await pestana(b, { ancho: 390, alto: 844, sinJs: true });
     await abre(p);
     const t = await p.evaluate(() => document.body.innerText);
-    ok(/Menú Box/.test(t) && /6,50/.test(t) && /Taco de kebab/.test(t), 'la carta con precios se lee igual');
-    ok(/12:30/.test(t) && /Calle San Roque, 1/.test(t), 'el horario y la dirección también');
+    ok(/Menú Guada/i.test(t) && /24,99\s*€/i.test(t) && /Kebab de falafel/i.test(t) && /4,50\s*€/.test(t), 'la carta con precios se lee igual');
+    ok(/horario por confirmar/i.test(t) && /Calle Zaragoza, 15/i.test(t) && !/12:30/.test(t), 'avisa de que falta confirmar el horario y da la dirección de la propuesta');
     ok(await p.evaluate(() => [...document.querySelectorAll('a[href^="tel:"]')].some((e) => e.getBoundingClientRect().height > 0)), 'hay un teléfono que pulsar');
     await p.close();
   }],
