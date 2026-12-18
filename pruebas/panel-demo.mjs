@@ -66,7 +66,7 @@ comprueba(await panel.$eval('#m-plato', (el) => !!el.innerText && el.getBounding
 await panel.type('#p-nombre', 'Kebab de prueba');
 await panel.type('#p-precio', '6,25');
 const entrada = await panel.$('#p-foto');
-await entrada.uploadFile(fileURLToPath(new URL('../img/fotos/menu-kebab.webp', import.meta.url)));
+await entrada.uploadFile(fileURLToPath(new URL('../img/carta/menu-kebab.webp', import.meta.url)));
 await panel.waitForFunction(() => /Foto lista/.test(document.querySelector('#m-foto').textContent), { timeout: 8000 });
 comprueba(await sinDesborde(), 'la foto y su aviso no ensanchan la ficha');
 if (cap) await panel.screenshot({path: `${cap}/nuevo.png`});

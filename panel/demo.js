@@ -81,7 +81,7 @@
   // franja de aviso y botón para volver a la carta original
   addEventListener('DOMContentLoaded', () => {
     const d = document.createElement('div'); d.className = 'demo-franja'; d.setAttribute('role', 'note');
-    d.innerHTML = '<p><b>Demostración de ImpactWere.</b> Solo tú ves los cambios en este navegador. <button type="button" id="demo-reset">Restaurar carta original</button></p>';
+    d.innerHTML = '<p><b>Demostración de ImpactWere.</b> Los cambios se guardan en este navegador. Usa datos inventados. <a href="https://impactwere.com/legal.html#almacenamiento-demos" target="_blank" rel="noopener">Privacidad y borrado</a>. <button type="button" id="demo-reset">Restaurar carta original</button></p>';
     document.body.prepend(d);
     d.querySelector('#demo-reset').addEventListener('click', () => {
       if (!confirm('¿Borrar los cambios de prueba y volver a la carta original?')) return;

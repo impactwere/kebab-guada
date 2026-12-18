@@ -12,7 +12,7 @@ const puppeteer = requiere('puppeteer-core');
 const base = (process.argv[2] || 'http://127.0.0.1:8795').replace(/\/$/, '');
 const OUT = path.resolve(process.argv[3] || 'video-panel');
 const FPS = 30;
-const FOTO = fs.readFileSync('img/fotos/taco-frances-corte.webp');
+const FOTO = fs.readFileSync('img/carta/kebab-solo.webp');
 const ficha = JSON.parse(fs.readFileSync('ficha.json', 'utf8'));
 const CARTA = { secciones: ficha.secciones, extras: ficha.extras, etiquetas: ficha.etiquetas, horario: ficha.horario };
 for (const s of CARTA.secciones) for (const p of s.platos) p.etiquetas = (p.etiquetas || []).slice(0, 1);
@@ -165,7 +165,7 @@ paso('Añade platos nuevos con su foto', 'La foto se recorta y se aligera sola')
 await ver('[data-nuevo="0"]', 500, 0.3);
 await pulsa('[data-nuevo="0"]', 600);
 await mueve('label[for="p-foto"]', 450);
-for (const s of T) { s.toque = 1; await (await s.p.$('#p-foto')).uploadFile(path.resolve('img/fotos/taco-frances-corte.webp')); }
+for (const s of T) { s.toque = 1; await (await s.p.$('#p-foto')).uploadFile(path.resolve('img/carta/kebab-solo.webp')); }
 await quieto(300);
 await espera(() => /Foto lista/.test(document.querySelector('#m-foto').textContent));
 await quieto(800);

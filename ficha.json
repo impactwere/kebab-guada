@@ -78,7 +78,7 @@
           ],
           "etiquetas": [],
           "conExtras": true,
-          "foto": "fotos/menu-kebab",
+          "foto": "carta/kebab-solo",
           "carnes": [
             "Ternera",
             "Pollo"
@@ -104,7 +104,7 @@
           ],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/menu-kebab"
+          "foto": "carta/kebab-queso"
         },
         {
           "id": "kebab-doble",
@@ -123,7 +123,7 @@
           ],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/menu-kebab"
+          "foto": "carta/kebab-doble"
         },
         {
           "id": "kebab-vegetal",
@@ -139,7 +139,8 @@
           "etiquetas": [
             "sincarne"
           ],
-          "conExtras": false
+          "conExtras": false,
+          "foto": "carta/kebab-vegetal"
         },
         {
           "id": "kebab-falafel",
@@ -158,7 +159,7 @@
             "sincarne"
           ],
           "conExtras": false,
-          "foto": "fotos/falafel"
+          "foto": "carta/kebab-falafel"
         }
       ]
     },
@@ -185,7 +186,7 @@
           ],
           "etiquetas": [],
           "conExtras": true,
-          "foto": "fotos/menu-durum"
+          "foto": "carta/durum-solo"
         },
         {
           "id": "durum-doble",
@@ -199,7 +200,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/menu-durum"
+          "foto": "carta/durum-doble"
         }
       ]
     },
@@ -224,7 +225,7 @@
           ],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/menu-kebab"
+          "foto": "carta/menu-kebab"
         },
         {
           "id": "menu-hamburguesa",
@@ -240,7 +241,7 @@
           ],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/menu-hamburguesa"
+          "foto": "carta/menu-hamburguesa"
         },
         {
           "id": "menu-wrap",
@@ -258,7 +259,7 @@
           ],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/wrap-crujiente"
+          "foto": "carta/menu-wrap"
         },
         {
           "id": "menu-alitas",
@@ -277,7 +278,7 @@
           ],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/menu-alitas"
+          "foto": "carta/menu-alitas"
         },
         {
           "id": "menu-durum",
@@ -293,7 +294,7 @@
           ],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/menu-durum"
+          "foto": "carta/menu-durum"
         },
         {
           "id": "menu-plato",
@@ -310,7 +311,7 @@
           ],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/menu-plato"
+          "foto": "carta/menu-plato"
         },
         {
           "id": "menu-lahmacun",
@@ -328,7 +329,7 @@
           ],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/lahmacun"
+          "foto": "carta/menu-lahmacun"
         },
         {
           "id": "menu-arroz-carne",
@@ -345,7 +346,7 @@
           ],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/plato-arroz"
+          "foto": "carta/menu-arroz-carne"
         },
         {
           "id": "menu-infantil",
@@ -362,7 +363,8 @@
             "Bebida"
           ],
           "etiquetas": [],
-          "conExtras": false
+          "conExtras": false,
+          "foto": "carta/menu-infantil"
         }
       ]
     },
@@ -392,7 +394,7 @@
             "compartir"
           ],
           "conExtras": false,
-          "foto": "fotos/menu-familiar",
+          "foto": "carta/menu-2",
           "gancho": "Para compartir"
         },
         {
@@ -415,7 +417,7 @@
             "compartir"
           ],
           "conExtras": false,
-          "foto": "fotos/menu-familiar",
+          "foto": "carta/menu-3",
           "gancho": "Para compartir"
         },
         {
@@ -438,7 +440,7 @@
             "compartir"
           ],
           "conExtras": false,
-          "foto": "fotos/menu-familiar",
+          "foto": "carta/menu-familiar",
           "gancho": "Para compartir"
         },
         {
@@ -462,7 +464,7 @@
             "estrella"
           ],
           "conExtras": false,
-          "foto": "fotos/menu-familiar",
+          "foto": "carta/menu-guada",
           "gancho": "La especialidad de la casa"
         }
       ]
@@ -491,7 +493,7 @@
           ],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/wrap-crujiente"
+          "foto": "carta/wrap-crujiente"
         }
       ]
     },
@@ -520,7 +522,7 @@
           ],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/menu-hamburguesa"
+          "foto": "carta/hamburguesa-doble"
         }
       ]
     },
@@ -543,7 +545,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/lahmacun"
+          "foto": "carta/pizza-turca"
         },
         {
           "id": "pizza-turca-doble",
@@ -558,7 +560,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/lahmacun"
+          "foto": "carta/pizza-turca-doble"
         }
       ]
     },
@@ -579,7 +581,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/menu-plato"
+          "foto": "carta/plato-kebab"
         },
         {
           "id": "plato-kebab-doble",
@@ -593,7 +595,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/menu-plato"
+          "foto": "carta/plato-kebab-doble"
         },
         {
           "id": "plato-arroz",
@@ -607,7 +609,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/plato-arroz"
+          "foto": "carta/plato-arroz"
         },
         {
           "id": "plato-doble-arroz",
@@ -621,7 +623,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/plato-arroz"
+          "foto": "carta/plato-arroz"
         },
         {
           "id": "plato-especial",
@@ -635,7 +637,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/menu-plato"
+          "foto": "carta/plato-kebab"
         },
         {
           "id": "plato-falafel",
@@ -653,7 +655,7 @@
             "sincarne"
           ],
           "conExtras": false,
-          "foto": "fotos/menu-falafel"
+          "foto": "carta/kebab-falafel"
         },
         {
           "id": "arroz-carne",
@@ -667,7 +669,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/plato-arroz"
+          "foto": "carta/menu-arroz-carne"
         }
       ]
     },
@@ -756,8 +758,7 @@
           "lleva": "Patatas fritas.",
           "ingredientes": [],
           "etiquetas": [],
-          "conExtras": false,
-          "foto": "fotos/patatas-fritas"
+          "conExtras": false
         },
         {
           "id": "barritas-pescado",
@@ -788,7 +789,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/nuggets"
+          "foto": "carta/nuggets"
         },
         {
           "id": "aros-cebolla",
@@ -804,7 +805,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/aros-cebolla"
+          "foto": "carta/aros-cebolla"
         },
         {
           "id": "patatas-bravas",
@@ -822,7 +823,7 @@
             "picante"
           ],
           "conExtras": false,
-          "foto": "fotos/patatas-bravas"
+          "foto": "carta/patatas-bravas"
         },
         {
           "id": "nachos-queso",
@@ -838,7 +839,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/nachos-queso"
+          "foto": "carta/nachos-queso"
         },
         {
           "id": "patatas-deluxe",
@@ -854,7 +855,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/patatas-deluxe"
+          "foto": "carta/patatas-deluxe"
         },
         {
           "id": "deluxe-queso",
@@ -870,7 +871,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/patatas-deluxe"
+          "foto": "carta/deluxe-queso"
         },
         {
           "id": "jalapenos",
@@ -888,7 +889,7 @@
             "picante"
           ],
           "conExtras": false,
-          "foto": "fotos/jalapenos"
+          "foto": "carta/jalapenos"
         },
         {
           "id": "fingers-mozzarella",
@@ -904,7 +905,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/fingers-mozzarella"
+          "foto": "carta/fingers-mozzarella"
         },
         {
           "id": "gambas-gabardina-7",
@@ -922,7 +923,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/gambas-gabardina"
+          "foto": "carta/gambas-gabardina-7"
         },
         {
           "id": "gambas-gabardina-9",
@@ -940,7 +941,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/gambas-gabardina"
+          "foto": "carta/gambas-gabardina-9"
         },
         {
           "id": "muslitos-cangrejo-7",
@@ -957,7 +958,8 @@
           "lleva": "7 unidades.",
           "ingredientes": [],
           "etiquetas": [],
-          "conExtras": false
+          "conExtras": false,
+          "foto": "carta/muslitos-cangrejo-7"
         },
         {
           "id": "muslitos-cangrejo-9",
@@ -974,7 +976,8 @@
           "lleva": "9 unidades.",
           "ingredientes": [],
           "etiquetas": [],
-          "conExtras": false
+          "conExtras": false,
+          "foto": "carta/muslitos-cangrejo-9"
         },
         {
           "id": "calamares-7",
@@ -992,7 +995,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/calamares"
+          "foto": "carta/calamares-7"
         },
         {
           "id": "calamares-9",
@@ -1010,7 +1013,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/calamares"
+          "foto": "carta/calamares-9"
         }
       ]
     },
@@ -1032,7 +1035,7 @@
           "ingredientes": [],
           "etiquetas": [],
           "conExtras": false,
-          "foto": "fotos/baklava"
+          "foto": "carta/baklava"
         }
       ]
     },
@@ -1057,7 +1060,8 @@
           "lleva": "Cola, naranja o limón. Lata de 330 ml.",
           "ingredientes": [],
           "etiquetas": [],
-          "conExtras": false
+          "conExtras": false,
+          "foto": "carta/refresco-lata"
         },
         {
           "id": "refresco-litro",
@@ -1072,7 +1076,8 @@
           "lleva": "Refresco de 1 litro.",
           "ingredientes": [],
           "etiquetas": [],
-          "conExtras": false
+          "conExtras": false,
+          "foto": "carta/refresco-litro"
         }
       ]
     }

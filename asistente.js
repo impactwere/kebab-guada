@@ -255,7 +255,7 @@
     const palabras = t.split(' ').filter((w) => w.length >= 4);
     const sueltos = PLATOS.filter((p) => palabras.some((w) => norm(`${p.nombre} ${p.lleva || ''}`).split(' ').some((y) => y.startsWith(w.replace(/s$/, '')))));
     if (sueltos.length && sueltos.length <= 14) return lista('Esto es lo que tengo que encaja:', sueltos.slice(0, 8));
-    if (/^(hola|buenas|hey|ey|buenos dias|buenas tardes|buenas noches|holi|que tal)\b/.test(t)) return R(`¡Hola! 👋 Soy el asistente de *${F.nombre}*. Te ayudo con la carta, los precios, el horario o cómo llegar. ¿Qué te apetece?`, { op: MENU_INICIO });
+    if (/^(hola|buenas|hey|ey|buenos dias|buenas tardes|buenas noches|holi|que tal)\b/.test(t)) return R(`¡Hola! 👋 Soy el asistente automático de *${F.nombre}*. Te ayudo con la carta, los precios, el horario o cómo llegar. ¿Qué te apetece?`, { op: MENU_INICIO });
     if (/\b(gracias|genial|perfecto|vale|ok|guay)\b/.test(t)) return R('¡A ti! Si te entra hambre, ya sabes dónde estamos 😄', { op: [btn('¿Dónde estáis?')] });
     return R(`Eso no lo sé responder con la información que tengo 🙏 Puedo ayudarte con la carta, los precios, el horario o cómo llegar. Si es otra cosa, pregúntalo en el local o al *${TEL}*.`, { op: [...MENU_INICIO.slice(0, 3), lnk(`Llamar al ${TEL}`, telHref)] });
   }
@@ -334,7 +334,7 @@
     if (!cuerpo.childElementCount) {
       let previo = []; try { previo = JSON.parse(sessionStorage.getItem(GUARDA) || '[]'); } catch (_) { previo = []; }
       if (previo.length) { previo.forEach((m) => { historial.push(m); pinta(m, false); }); }
-      else { const h = { quien: 'bot', texto: `¡Hola! 👋 Soy el asistente de *${F.nombre}*. Te digo qué lleva cada plato y cuánto cuesta, te comparo dos platos o te busco algo según lo que quieras gastar.\n\n¿Qué te apetece hoy?`, op: MENU_INICIO }; historial.push(h); pinta(h); }
+      else { const h = { quien: 'bot', texto: `¡Hola! 👋 Soy el asistente automático de *${F.nombre}*. Te digo qué lleva cada plato y cuánto cuesta, te comparo dos platos o te busco algo según lo que quieras gastar.\n\n¿Qué te apetece hoy?`, op: MENU_INICIO }; historial.push(h); pinta(h); }
     }
     baja();
     if (pregunta) enviar(pregunta);
