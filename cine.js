@@ -294,14 +294,14 @@
 
   /* ------------------------------------------------------------------ escaparate ---------------------------- */
   // un color por plato (panel de fondo); los que no estén aquí toman uno de RESERVA por orden
-  const TEMAS = { 'kebab-solo':'#0f766e', 'durum-solo':'#2348a8' };
-  const RESERVA = ['#0f766e', '#182f72', '#13897f', '#b07a00'];
+  const TEMAS = { 'kebab-solo':'#506025', 'durum-solo':'#a84423' };
+  const RESERVA = ['#506025', '#722f18', '#5e712b', '#b07a00'];
 
   function escaparate(box) {
     const lista = box.closest('section')?.querySelector('.lista-kebabs') || $('.lista-kebabs');
     if (!lista) return;
     if (window.CSS && CSS.registerProperty) {
-      try { CSS.registerProperty({ name: '--tema', syntax: '<color>', inherits: true, initialValue: '#0f766e' }); } catch (e) { /* ya registrada */ }
+      try { CSS.registerProperty({ name: '--tema', syntax: '<color>', inherits: true, initialValue: '#506025' }); } catch (e) { /* ya registrada */ }
       box.style.transition = '--tema .7s cubic-bezier(.4, 0, .2, 1)';
     }
     const flota = $('.esc-flota', box), img = $('.esc-img', box), palabra = $('.esc-palabra span', box);

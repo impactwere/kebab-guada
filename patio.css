@@ -1,0 +1,195 @@
+/* Kebab Guada · identidad «patio de tarde». Sale de las fotos de la carta: luz de tarde, crema, terracota, oliva y
+   azafrán. Lo que la separa de Kebab San Roque (oscura, brasa, fuego, letras condensadas en mayúsculas): fondo claro,
+   letra serif cálida en minúsculas (Fraunces + DM Sans), fotos en arco, cenefa de kilim, sin humo ni llamas y sin azul.
+   Se carga la última, después de estilos.css y cine.css. */
+:root {
+  --brasa: #2a1d14; --brasa-2: #33241a; --brasa-3: #3d2c20;
+  --crema: #f6eee1; --crema-2: #efe2cd; --papel: #fffaf2;
+  --tinta: #2a1d14; --tinta-2: #6b5646;
+  --rojo: #a8431d; --rojo-osc: #7f3014; --terracota: #a8431d; --terracota-osc: #8f3617;
+  --oliva: #5a6b2b; --oliva-osc: #36411a; --oliva-claro: #e4e6cf;
+  --fuego: #e9a23b; --ambar: #f2c46b; --rosa: #f3c9a8;
+  --radio: 22px; --radio-s: 14px;
+  --f-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-firma: "Fraunces", Georgia, serif;
+  --f-texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sombra: 0 1px 2px rgba(42, 29, 20, .06), 0 14px 34px -16px rgba(42, 29, 20, .28);
+  /* cenefa de kilim: rombos escalonados */
+  --kilim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M0 8 8 0h8l8 8-8 8H8z' fill='%23e9a23b'/%3E%3Cpath d='M24 8 32 0h8l8 8-8 8h-8z' fill='%23f6eee1'/%3E%3Cpath d='M8 8l4-4 4 4-4 4zM32 8l4-4 4 4-4 4z' fill='%23c2512a'/%3E%3C/svg%3E");
+  /* papel: puntos suaves */
+  --trama: radial-gradient(rgba(143, 54, 23, .09) 1px, transparent 1.4px) 0 0 / 22px 22px;
+  --trama-clara: radial-gradient(rgba(255, 250, 242, .12) 1px, transparent 1.4px) 0 0 / 22px 22px;
+}
+body { background: var(--crema); color: var(--tinta); font-feature-settings: "ss01"; }
+::selection { background: var(--ambar); color: var(--tinta); }
+:focus-visible { outline-color: var(--terracota); }
+
+/* ---------- letras: serif en minúsculas, nada de carteles en mayúsculas */
+.titulo, .portada h1, .cine-t, .bloque-cab h3, .oferta-txt h3, .lista-kebabs h3, .horario h3, .pie h3, .f-txt h2,
+.cinta li, .cifra b, .precio b, .plato .pr, .fila .pr, .f-precio b, .firma-sec p.calle, .marca-txt {
+  font-family: var(--f-titulo); text-transform: none; letter-spacing: -.015em; font-variation-settings: "SOFT" 60, "WONK" 0;
+}
+.titulo { font-weight: 650; line-height: 1.02; }
+.titulo .firma, .firma, .portada h1 .l2, .cine-t .l2 { font-family: var(--f-firma); font-style: italic; font-weight: 500; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.antetitulo { font-family: var(--f-texto); letter-spacing: .14em; font-weight: 700; color: var(--terracota); }
+.antetitulo::before { content: "✺ "; letter-spacing: 0; }
+
+/* ---------- botones: rectángulo amable, no píldora */
+.btn { border-radius: 14px; background: var(--bg); font-weight: 700; letter-spacing: 0; }
+.btn:hover { background: var(--terracota-osc); }
+.btn-tinta { --bg: var(--tinta); }
+.btn-tinta:hover { background: #4a3527; }
+.btn-claro { --bg: rgba(255, 250, 242, .14); box-shadow: inset 0 0 0 1.5px rgba(255, 250, 242, .5); }
+.btn-claro:hover { background: rgba(255, 250, 242, .26); }
+.btn-linea { box-shadow: inset 0 0 0 1.5px rgba(42, 29, 20, .3); }
+.btn-linea:hover { background: rgba(194, 81, 42, .08); }
+
+/* ---------- aviso y cabecera clara */
+.aviso { background: var(--oliva-osc); color: #ece6cf; }
+.cab { background: rgba(255, 250, 242, .94); color: var(--tinta); box-shadow: 0 1px 0 rgba(42, 29, 20, .08); backdrop-filter: blur(10px); }
+.cab::after { height: 6px; bottom: -6px; background: var(--kilim) repeat-x; background-size: 24px 8px; opacity: 1; }
+.cab .marca, .cab .marca-txt, .cab .marca .sub { color: var(--tinta); }
+.cab .marca .sub { color: var(--oliva); }
+.menu { background: transparent; box-shadow: none; }
+.menu a { color: var(--tinta); }
+.menu a:hover, .menu a[aria-current="true"] { background: var(--oliva-claro); color: var(--oliva-osc); }
+.menu a::after { display: none; }
+.pildora { background: var(--papel); color: var(--tinta); box-shadow: inset 0 0 0 1.5px rgba(42, 29, 20, .14); }
+.pildora i { background: var(--fuego); }
+
+/* ---------- portada: los vídeos se quedan; el texto cambia de voz */
+.cine-t { font-weight: 700; letter-spacing: -.03em; line-height: .95; }
+.cine-t .l2 > span, .cine-t .l2 { color: var(--ambar); -webkit-text-fill-color: currentColor; background: none; }
+.cine-marca { font-family: var(--f-texto); letter-spacing: .16em; }
+.cine-marca b { color: var(--ambar); }
+.portada .sello, .sello { background: var(--terracota); color: var(--papel); border-radius: 50%; box-shadow: 0 0 0 6px rgba(255, 250, 242, .18); }
+.sello b { font-family: var(--f-titulo); }
+
+/* ---------- cinta: oliva con letra en cursiva */
+.cinta { background: var(--oliva); color: var(--papel); border-block: 0; position: relative; }
+.cinta::before, .cinta::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; background: var(--kilim) repeat-x; background-size: 24px 8px; z-index: 1; }
+.cinta::before { top: 0; } .cinta::after { bottom: 0; }
+.cinta li { font-style: italic; font-weight: 500; font-size: clamp(28px, 4vw, 44px); padding: 26px 0; }
+.cinta li::after { content: "✺"; color: var(--ambar); font-style: normal; }
+
+/* ---------- ofertas: terracota con arcos */
+.ofertas { background: var(--terracota) var(--trama-clara); color: var(--papel); }
+.ofertas::before { background: radial-gradient(60% 70% at 85% 0%, rgba(242, 196, 107, .35), transparent 70%), radial-gradient(50% 60% at 0% 100%, rgba(143, 54, 23, .55), transparent 70%) !important; }
+.ofertas .antetitulo { color: var(--ambar); }
+.ofertas .titulo .firma { color: var(--ambar); opacity: 1; }
+.oferta { background: var(--papel); border-radius: 26px; padding-top: 14px; box-shadow: 0 24px 40px -26px rgba(60, 20, 6, .8); }
+.oferta-img { border-radius: 999px 999px 18px 18px; aspect-ratio: 4 / 3.4; margin: 0 4px 18px; box-shadow: none; }
+.oferta-b { background: var(--oliva-osc); color: var(--papel); }
+.oferta-b::before { display: none; }
+.oferta-txt .etq { color: var(--oliva); }
+.oferta-b .oferta-txt .etq { color: var(--ambar); }
+.precio { background: var(--terracota); color: var(--papel); border-radius: 16px; transform: rotate(-4deg); }
+.oferta-b .precio { background: var(--fuego); color: var(--tinta); }
+.ventajas { background: rgba(42, 29, 20, .28); border-radius: 22px; }
+.ventajas b { font-family: var(--f-titulo); text-transform: none; color: var(--ambar); }
+
+/* ---------- cifras: claras, sin humo */
+.cifras { background: var(--crema-2); color: var(--tinta); border-block: 1px solid rgba(42, 29, 20, .1); }
+.cifras::before, .cifras::after { display: none !important; }
+.cifra b { color: var(--terracota); font-weight: 700; }
+.cifra-t { color: var(--oliva); }
+.cifra + .cifra { border-color: rgba(42, 29, 20, .14) !important; }
+
+/* ---------- kebab paso a paso */
+.kebab-sec { background: var(--crema) var(--trama); }
+.kebab-foto { border-radius: 999px 999px 28px 28px; background: var(--oliva); }
+.kebab-foto .pegatina { background: var(--terracota); color: var(--papel); border-radius: 16px; transform: rotate(-3deg); }
+.pasos .ico { background: var(--oliva-claro); color: var(--oliva-osc); }
+.lista-kebabs { border-radius: 22px; background: var(--papel); }
+.lista-kebabs h3 { color: var(--terracota); }
+.fila .pr { color: var(--terracota); }
+
+/* ---------- carta: papel crema, fotos en arco */
+.carta { background: var(--crema) var(--trama); color: var(--tinta); }
+.carta::before, .carta::after { display: none !important; }
+.carta .sabor { display: none; }
+.carta .titulo, .carta .bloque-cab h3 { color: var(--tinta); }
+.carta .bajada, .carta .bloque-cab p { color: var(--tinta-2); }
+.carta .bloque-cab { border-bottom: 0; padding-bottom: 16px; position: relative; }
+.carta .bloque-cab h3 { font-weight: 650; font-size: clamp(30px, 3.6vw, 44px); }
+.carta .bloque-cab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--kilim) repeat-x; background-size: 24px 8px; opacity: .85; border-radius: 0; }
+.carta .saltos { background: linear-gradient(var(--crema) 72%, rgba(246, 238, 225, 0)); }
+.carta .saltos a { background: var(--papel); color: var(--tinta); border-radius: 12px; box-shadow: inset 0 0 0 1.5px rgba(42, 29, 20, .12); }
+.carta .saltos a:hover { background: var(--oliva-claro); }
+.carta .saltos a[aria-current="true"] { background: var(--oliva); color: var(--papel); box-shadow: 0 6px 16px -8px rgba(54, 65, 26, .8); }
+.carta .plato { background: var(--papel); border-radius: 24px; border-top: 0; padding: 10px 10px 0; box-shadow: 0 0 0 1px rgba(42, 29, 20, .07), 0 18px 34px -26px rgba(42, 29, 20, .5); }
+.carta .plato:hover { box-shadow: 0 0 0 1.5px var(--tono, var(--terracota)), 0 22px 40px -24px rgba(143, 54, 23, .55); }
+.carta .plato-foto { aspect-ratio: 4 / 3; border-radius: 999px 999px 16px 16px; overflow: hidden; background: var(--crema-2); }
+.carta .plato-foto::after { display: none; }
+.carta .plato h4 { font-family: var(--f-titulo); font-weight: 600; font-size: 1.15rem; letter-spacing: -.01em; }
+.carta .plato .pr { color: var(--terracota); font-weight: 700; }
+.carta .plato .pr::after { content: none; }
+.carta .plato-mas { background: var(--papel); color: var(--terracota); }
+.carta .extra { background: var(--papel); border-radius: 14px; box-shadow: inset 0 0 0 1.5px rgba(42, 29, 20, .1); }
+.carta .extra .pr { color: var(--terracota); }
+.carta .salsa { color: var(--tinta); border-color: rgba(233, 162, 59, .6); background: #fdf1da; }
+.carta .plato-asis { background: var(--oliva) var(--trama-clara); color: var(--papel); border-radius: 24px; box-shadow: 0 18px 34px -22px rgba(54, 65, 26, .8); }
+.carta .plato-asis .btn { background: var(--ambar); color: var(--tinta); }
+.etq { border-radius: 10px; }
+
+/* ---------- visita: oliva oscuro en vez de noche */
+.visita { background: var(--oliva-osc) var(--trama-clara); color: var(--papel); }
+.visita::before { background: radial-gradient(50% 60% at 100% 0%, rgba(233, 162, 59, .22), transparent 70%) !important; }
+.visita .antetitulo { color: var(--ambar); }
+.dato, .horario, .mapa { border-radius: 22px; }
+.dato { background: rgba(255, 250, 242, .08); }
+.dato .ico { background: var(--ambar); color: var(--tinta); }
+.horario { background: rgba(255, 250, 242, .07); }
+.mapa .ubicacion-local { background: var(--terracota) var(--trama-clara); }
+
+/* ---------- firma: atardecer, sin llamas */
+.firma-sec { background: linear-gradient(180deg, var(--fuego) 0%, var(--terracota) 62%, var(--terracota-osc) 100%); }
+.firma-sec::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--kilim) repeat-x; background-size: 30px 10px; }
+.firma-sec p.grande { font-style: italic; font-weight: 700; letter-spacing: -.04em; text-shadow: 0 8px 0 rgba(143, 54, 23, .45); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.firma-sec p.calle { letter-spacing: .08em; font-style: italic; }
+.firma-sec .btn { --fg: var(--terracota-osc); }
+
+/* ---------- pie café */
+.pie { background: var(--brasa); color: #e9dcc8; }
+.pie h3 { color: var(--ambar); }
+
+/* ---------- asistente y barra móvil */
+.asis-btn { background: var(--terracota); }
+.asis-cab { background: var(--oliva-osc); }
+.msj.yo { background: var(--terracota); }
+.barra-movil { background: rgba(255, 250, 242, .96); color: var(--tinta); box-shadow: 0 -1px 0 rgba(42, 29, 20, .1); }
+
+/* ---------- ajustes: etiquetas y flecha fuera del arco, contraste */
+.carta .plato-foto .etqs { top: auto; bottom: 10px; }
+.carta .plato-mas { top: auto; bottom: 10px; }
+.firma-sec .btn-tinta { --fg: var(--papel); }
+.visita .bajada, .visita p { color: #e6dcc4; }
+.cab.solida { background: rgba(255, 250, 242, .95) !important; box-shadow: 0 1px 0 rgba(42, 29, 20, .1); }
+.cab::after { opacity: 1 !important; }
+.carta .plato-mas { display: none; }
+@media (max-width: 1020px) {
+  .secc-movil a { color: var(--tinta); background: rgba(42, 29, 20, .07); border-radius: 12px; }
+  .secc-movil a[aria-current="true"] { background: var(--terracota); color: var(--papel); }
+  .barra-movil { background: rgba(255, 250, 242, .97); box-shadow: 0 -1px 0 rgba(42, 29, 20, .12); }
+  .barra-movil a { color: var(--tinta); background: rgba(42, 29, 20, .06); }
+  .barra-movil a.dest { background: var(--terracota); color: var(--papel); }
+  .barra-movil .asis-b { color: var(--tinta); background: rgba(42, 29, 20, .06); }
+}
+.flotan { background: rgba(42, 29, 20, .92); }
+.cab, .cine-on .cab { background: rgba(255, 250, 242, .96) !important; }
+.cab .marca-txt, .cab .marca .firma, .pie .marca .firma { color: var(--terracota); -webkit-text-fill-color: currentColor; background: none; text-shadow: none; }
+.pie .marca .firma { color: var(--ambar); }
+.ofertas .titulo .firma { color: var(--papel); }
+.kebab-foto .pegatina b { color: var(--papel); }
+.kebab-sec .antetitulo { color: var(--terracota-osc); }
+.cine-t .l2, .cine-t .l2 > span { text-shadow: 0 2px 18px rgba(0, 0, 0, .45); }
+.pie-legal a, .iw-pie-demo a { display: inline-block; padding: 12px 4px; }
+.horario h3 { color: var(--ambar); }
+.carta .plato-asis p { color: var(--papel); }
+.mapa .ubicacion-local { background: var(--terracota-osc); }
+.mapa .ubicacion-local small, .mapa .ubicacion-local svg { color: #fde7c8; }
+.carta .plato-asis { background-color: var(--oliva-osc); }
+.ofertas .antetitulo { color: var(--papel); }
+.carta .antetitulo { color: var(--terracota-osc); }
+.visita .dato small, .visita .horario h3 { color: var(--papel); }
+.firma-sec { background: linear-gradient(180deg, #a8431d 0%, #8f3617 100%); }

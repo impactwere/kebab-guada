@@ -49,9 +49,9 @@ def hueco_asistente() -> str:
             '<button type="button" class="btn" data-asis="¿Qué menú me recomiendas?">Preguntar<span class="solo-pc"> al asistente</span></button></div>')
 
 
-TONOS = {"oferta": "#e8590c", "picante": "#d92b1f", "sincarne": "#3d8b3d", "estrella": "#e09b00", "nuevo": "#1d8696", "precio": "#2b8a4c",
+TONOS = {"oferta": "#e8590c", "picante": "#d92b1f", "sincarne": "#3d8b3d", "estrella": "#e09b00", "nuevo": "#963b1d", "precio": "#2b8a4c",
          "hambre": "#e8590c", "compartir": "#d07a0a"}
-TONO_SEC = {"kebab": "#2348a8", "durum": "#0f766e", "menus": "#2348a8", "raciones": "#c7780f"}
+TONO_SEC = {"kebab": "#a84423", "durum": "#506025", "menus": "#a84423", "raciones": "#c7780f"}
 
 
 def tono(p: dict, sec: str) -> str:
@@ -59,7 +59,7 @@ def tono(p: dict, sec: str) -> str:
     for et in p.get("etiquetas", []):
         if et in TONOS:
             return TONOS[et]
-    return TONO_SEC.get(sec, "#2348a8")
+    return TONO_SEC.get(sec, "#a84423")
 
 
 def plato(p: dict) -> str:

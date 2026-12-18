@@ -1,6 +1,5 @@
-/* @fontsource-variable/big-shoulders-display 5.3.1 · big-shoulders-display-OFL.txt */
-@font-face { font-family: 'Big Shoulders Display'; font-style: normal; font-weight: 700 900; font-display: swap; src: url('./big-shoulders-display.woff2') format('woff2'); }
-/* @fontsource-variable/figtree 5.3.1 · figtree-OFL.txt */
-@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('./figtree.woff2') format('woff2'); }
-/* @fontsource/caveat-brush 5.3.1 · caveat-brush-OFL.txt */
-@font-face { font-family: 'Caveat Brush'; font-style: normal; font-weight: 400; font-display: swap; src: url('./caveat-brush.woff2') format('woff2'); }
+/* @fontsource-variable/fraunces 5 · fraunces-OFL.txt */
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 300 900; font-display: swap; src: url('./fraunces.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 300 900; font-display: swap; src: url('./fraunces-italic.woff2') format('woff2'); }
+/* @fontsource-variable/dm-sans 5 · dm-sans-OFL.txt */
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 300 800; font-display: swap; src: url('./dm-sans.woff2') format('woff2'); }

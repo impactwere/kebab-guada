@@ -61,9 +61,9 @@
   }
 
   // ------------------------------------------------------------ pintar (lo mismo que construir.py)
-  const TONOS = { oferta: '#e8590c', picante: '#d92b1f', sincarne: '#3d8b3d', estrella: '#e09b00', nuevo: '#1d8696', precio: '#2b8a4c', hambre: '#e8590c', compartir: '#d07a0a' };
-  const TONO_SEC = { kebab: '#2348a8', durum: '#0f766e', menus: '#2348a8', raciones: '#c7780f' };
-  const tono = (p, sec) => TONOS[(p.etiquetas || []).find((x) => TONOS[x])] || TONO_SEC[sec] || '#2348a8';
+  const TONOS = { oferta: '#e8590c', picante: '#d92b1f', sincarne: '#3d8b3d', estrella: '#e09b00', nuevo: '#963b1d', precio: '#2b8a4c', hambre: '#e8590c', compartir: '#d07a0a' };
+  const TONO_SEC = { kebab: '#a84423', durum: '#506025', menus: '#a84423', raciones: '#c7780f' };
+  const tono = (p, sec) => TONOS[(p.etiquetas || []).find((x) => TONOS[x])] || TONO_SEC[sec] || '#a84423';
   const etiquetas = (p) => (p.etiquetas || []).map((x) => { const t = F.etiquetas[x]; return `<span class="etq etq-${x}">${ico(`et-${t.ico}`)}${esc(t.txt)}</span>`; }).join('');
   const precio = (p) => (p.precioAntes ? `<s class="antes"><span class="sr">Antes </span>${euros(p.precioAntes)}</s>` : '') + euros(p.precio);
   function plato(p) {

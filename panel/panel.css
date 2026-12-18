@@ -1,9 +1,9 @@
 /* Kebab Guada · panel de gestión (azulejo + azafrán, como la web). Pensado primero para el móvil del dueño. */
 :root {
-  --fondo: #eef1f7; --papel: #ffffff; --tinta: #101828; --tinta-2: #475467; --linea: #d9dfeb;
-  --rojo: #2348a8; --rojo-osc: #172f73; --azafran: #f5b301; --ok: #1f7a3f; --mal: #b3261e;
+  --fondo: #f8f0ed; --papel: #ffffff; --tinta: #281a10; --tinta-2: #7e4330; --linea: #efdbd5;
+  --rojo: #a84423; --rojo-osc: #732e17; --azafran: #f5b301; --ok: #1f7a3f; --mal: #b3261e;
   --r: 14px; --sombra: 0 1px 2px rgba(27, 18, 16, .06), 0 8px 24px rgba(27, 18, 16, .08);
-  --t: "Big Shoulders Display", "Arial Narrow", sans-serif; --f: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --t: "Fraunces", Georgia, serif; --f: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -15,7 +15,7 @@ h1, h2 { font-family: var(--t); font-weight: 900; text-transform: uppercase; let
 h1 { font-size: 30px; } h2 { font-size: 24px; }
 small { color: var(--tinta-2); font-weight: 400; }
 code { font-size: .92em; }
-:focus-visible { outline: 3px solid #1d6fd6; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #cc5027; outline-offset: 2px; }
 [tabindex="-1"]:focus { outline: none; }
 .ayuda { margin: -2px 0 8px; font-size: 14px; color: var(--tinta-2); }
 
@@ -30,7 +30,7 @@ code { font-size: .92em; }
 label, legend { display: block; font-weight: 650; font-size: 15px; margin: 14px 0 6px; }
 input, textarea { width: 100%; font: inherit; color: inherit; background: #fff; border: 1.5px solid #cdbba6; border-radius: 10px; padding: 11px 12px; min-height: 46px; }
 textarea { resize: vertical; min-height: 80px; }
-input:focus, textarea:focus { border-color: var(--tinta); outline: none; box-shadow: 0 0 0 3px rgba(29, 111, 214, .35); }
+input:focus, textarea:focus { border-color: var(--tinta); outline: none; box-shadow: 0 0 0 3px rgba(204, 80, 39, .35); }
 .clave { position: relative; }
 .clave input { padding-right: 84px; }
 .ver-clave { position: absolute; right: 4px; top: 4px; bottom: 4px; min-width: 72px; border: 0; border-radius: 8px; background: var(--fondo); font: 600 14px var(--f); color: var(--tinta); cursor: pointer; }
@@ -141,7 +141,7 @@ dialog::backdrop { background: rgba(20, 13, 11, .55); }
 .foto-prev { flex: 0 0 120px; width: 120px; height: 120px; display: grid; place-items: center; border-radius: 14px; background: var(--fondo); overflow: hidden; color: var(--tinta-2); font-size: 14px; }
 .foto-prev img { width: 100%; height: 100%; object-fit: cover; }
 .subir { margin: 0; }
-.subir:focus-within, #p-foto:focus-visible + * { outline: 3px solid #1d6fd6; }
+.subir:focus-within, #p-foto:focus-visible + * { outline: 3px solid #cc5027; }
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 @media (max-width: 420px) { .dos { grid-template-columns: 1fr; } }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
@@ -158,44 +158,44 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .aviso-pie { flex-shrink: 0; margin: 0; padding: 10px 18px; border-top: 1px solid rgba(27, 18, 16, .08); background: #fff4f2; }
 
 /* demostración */
-.demo-franja { background: #0c1424; color: #e6ebf5; font-size: 14px; text-align: center; }
+.demo-franja { background: #23160d; color: #f5eae6; font-size: 14px; text-align: center; }
 .demo-franja p { margin: 0 auto; padding: 8px 14px; max-width: 900px; }
 .demo-franja a { color: #fff; font-weight: 700; }
-.demo-franja button { margin-left: 6px; font: inherit; font-weight: 700; color: #0c1424; background: var(--azafran); border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.demo-franja button { margin-left: 6px; font: inherit; font-weight: 700; color: #23160d; background: var(--azafran); border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 html.demo [data-salir] { display: none !important; }
 html.demo #b-menu-clave { display: none !important; }
 
 /* La zona de edición queda entre las pestañas y el pie, incluso al enfocar con el teclado. */
 html { scroll-padding-block: 134px 134px; }
-.barra { background: #10244e; }
-.barra .btn-2 { border-color: #8497bc; }
-.barra .btn-2:hover { background: #2348a8; }
+.barra { background: #442b1a; }
+.barra .btn-2 { border-color: #cb8b75; }
+.barra .btn-2:hover { background: #a84423; }
 .barra .marca b { font-weight: 800; }
-.pestanas button { color: #e6ecfa; }
+.pestanas button { color: #faebe6; }
 .pestanas button[aria-current] { color: var(--rojo-osc); }
 .btn-peq, .pestanas button, .radios label, .checks label, .mover button, .demo-franja button { min-height: 44px; }
-.demo-franja { background: #091932; }
+.demo-franja { background: #2b1b10; }
 .demo-franja p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; }
 .demo-franja button { margin: 0; padding: 8px 16px; }
-.btn:disabled { background: #e6ebf4; border-color: #e6ebf4; color: #475467; }
+.btn:disabled { background: #f5e9e5; border-color: #f5e9e5; color: #7e4330; }
 .guardar { background: #fff; }
 .seccion-cab h2 { min-width: 0; font-size: clamp(18px, 5vw, 23px); color: var(--rojo-osc); overflow-wrap: anywhere; }
 .seccion-cab button { flex-shrink: 0; }
-.plato.oculto { background: #f3f5fa; }
+.plato.oculto { background: #faf5f3; }
 .plato.oculto .plato-abre { opacity: 1; }
 .plato.oculto .plato-abre img { filter: grayscale(1); }
-.plato.oculto .chip-gris { background: #dae2f3; color: #1d315d; }
+.plato.oculto .chip-gris { background: #f3e0da; color: #5d2d1d; }
 .plato-n, .plato-meta, .d-cab h2, .historial span { overflow-wrap: anywhere; min-width: 0; }
-.plato-abre:hover, .mover button:hover:not(:disabled) { background: #f0f5ff; color: var(--rojo-osc); }
-input, textarea, .btn-2, .checks label, .radios label { border-color: #aab9d1; }
-.checks label:has(input:checked) { background: #eef4ff; }
-.visibilidad { padding: 8px 12px; background: #eef4ff; border-radius: 12px; }
+.plato-abre:hover, .mover button:hover:not(:disabled) { background: #fdf5f2; color: var(--rojo-osc); }
+input, textarea, .btn-2, .checks label, .radios label { border-color: #dbafa0; }
+.checks label:has(input:checked) { background: #fcf4f1; }
+.visibilidad { padding: 8px 12px; background: #fcf4f1; border-radius: 12px; }
 .visibilidad small { display: block; font-size: 13px; }
 .visibilidad input, .cerrar, .d-cab, .d-pie { flex-shrink: 0; }
 .d-cuerpo { min-height: 0; scroll-padding-block: 12px; }
 .d-cab h2 { font-size: 20px; color: var(--rojo-osc); }
 .foto-edit > div:last-child { min-width: 0; }
-.foto-edit:has(#p-foto:focus-visible) .subir { outline: 3px solid #1d6fd6; }
+.foto-edit:has(#p-foto:focus-visible) .subir { outline: 3px solid #cc5027; }
 @media (max-width: 640px) {
   dialog { max-height: 95dvh; }
   .d-cuerpo { padding: 4px 14px 16px; }

@@ -47,7 +47,7 @@
   }
   function pinta(p) {
     actual = p;
-    caja.style.setProperty('--tono', p.tono || '#2348a8');
+    caja.style.setProperty('--tono', p.tono || '#a84423');
     caja.style.setProperty('--foto', `url("${window.KG_FOTO(p.foto)}")`);
     const hermanos = PLATOS.filter((x) => x.sec === p.sec); const i = hermanos.indexOf(p);
     const ant = hermanos[(i - 1 + hermanos.length) % hermanos.length], sig = hermanos[(i + 1) % hermanos.length];
