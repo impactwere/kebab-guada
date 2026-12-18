@@ -15,7 +15,7 @@ La portada pasa sus cuatro capítulos sola, por tiempo, y deja bajar en cualquie
 - Precios orientativos de la carta en Glovo, ingredientes y disponibilidad.
 - Extras de muestra y suplementos.
 - Alérgenos y posibles trazas.
-- Fotos reales del local y de los platos: las actuales son ilustrativas.
+- Fotos reales del local y de los platos: las actuales son ilustraciones hechas con IA (GPT) y los vídeos de la portada, generados con IA (Dreamina); la web lo dice en la privacidad.
 
 ## Comprobaciones
 
