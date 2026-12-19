@@ -8,7 +8,11 @@ const context = { window: { FICHA: F }, document, Intl, Date, console };
 vm.runInNewContext(fs.readFileSync(new URL('../asistente.js', import.meta.url), 'utf8'), context);
 const responde = context.window.__asistenteGuada;
 const casos = [
-  ['hola', [/Kebab Guada/, /asistente/]],
+  ['hola', [/Kebab Guada/, /asistente automático/]],
+  ['quiero hablar con una persona', [/persona/, /949 41 06 62/, /automático/]],
+  ['pasame con el encargado', [/949 41 06 62/]],
+  ['no quiero un bot', [/949 41 06 62/]],
+  ['somos 4 personas', [/Menú Familiar/]],
   ['qué kebab me recomiendas', [/Kebab solo/, /5,00/, /queso/, /orientativos/]],
   ['cuánto cuesta el menú Guada', [/24,99/, /3 kebabs/, /2 durums/, /2 L/, /orientativos/]],
   ['tenéis falafel', [/falafel/i, /6,50/]],

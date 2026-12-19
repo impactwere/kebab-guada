@@ -230,6 +230,8 @@
       const park = /\b(aparcar|aparcamiento|parking)\b/.test(t) ? '\n\nSobre aparcamiento no tengo datos del local.' : '';
       return R(`📍 Estamos en la *${F.direccion}* (dirección por confirmar con el local).${park}`, { op: [lnk('Abrir en Google Maps', F.mapa), btn('¿Abrís hoy?')], ir: 'visita' });
     }
+    // pedir una persona va antes que nada (si no, «persona» casaba con los menús «para 2 personas»): siempre hay un humano detrás
+    if (/\b(hablar|habla|hable|atienda|atender|pasame|pasa me|ponme|contactar)\b.{0,25}\b(persona|humano|alguien|encargad[oa]|camarer[oa]|duen[oa]|local)\b|\bpersona real\b|\b(un|una) humano\b|\bno quiero (un|una|al) (bot|maquina|robot)\b/.test(t)) return R(`Claro: llama o escribe al local y te atiende una persona 📞 *${TEL}* (por confirmar). Yo soy un asistente automático y solo sé lo que pone en la carta.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] });
     if (/\b(telefono|llamar|llamo|contacto|numero|whatsapp|whats|wasap|movil)\b/.test(t)) return R(`📞 Teléfono del local: *${TEL}* (por confirmar)\n📍 ${F.direccion} (dirección por confirmar)`, { op: [lnk('Llamar', telHref), btn('¿Abrís hoy?')] });
     if (/\b(reserv\w*|mesa|mesas|grupo|cumpleanos|terraza|wifi|internet|bano|aseo|trona|carrito|accesib\w*|silla de ruedas|tarta|catering)\b/.test(t)) return R(`Eso no lo tengo en la información del local y no quiero inventármelo. Te lo resuelven en un momento al *${TEL}*.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] });
     // Recomendaciones basadas únicamente en la carta.
